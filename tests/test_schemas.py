@@ -71,3 +71,26 @@ def test_non_positive_measurement_raises_error():
         sample_type="serum",
         measurement_value=0,
     )
+
+def test_sample_code_normalized_to_uppercase():
+    record = SampleRecord(
+        sample_code="lab-005",
+        sample_type="serum",
+        measurement_value=12.5,
+    )
+    assert record.sample_code == "LAB-005"
+def test_sample_code_without_lab_prefix_raises_error():
+    with pytest.raises(ValidationError):
+        SampleRecord(
+            sample_code="ABC-001",
+            sample_type="serum",
+            measurement_value=12.5,
+        )
+def test_rejected_without_notes_raises_error():
+    with pytest.raises(ValidationError):
+        SampleRecord(
+            sample_code="LAB-006",
+            sample_type="serum",
+            measurement_value=12.5,
+            status="rejected",
+        )        
