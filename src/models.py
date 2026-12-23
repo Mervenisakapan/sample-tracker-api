@@ -18,3 +18,9 @@ class SampleModel(Base):
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
     )
+class UserModel(Base):
+    __tablename__ = "users"
+    
+    username: Mapped[str] = mapped_column(String(50), primary_key=True) 
+
+    hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
